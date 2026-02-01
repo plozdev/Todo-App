@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "hackathon.naver"
+    namespace = "hackathon.plozdev"
     compileSdk = 36
 
     defaultConfig {
@@ -29,11 +29,13 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "11"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_24)
+        }
     }
     buildFeatures {
         compose = true
@@ -42,33 +44,37 @@ android {
 
 dependencies {
     // Jetpack Compose
-    implementation("androidx.compose.ui:ui")
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material:1.9.1")
-    implementation("androidx.activity:activity-compose:1.10.1")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.3")
+    implementation(libs.androidx.ui)
+    implementation(libs.androidx.ui.tooling.preview)
+    implementation(libs.material3)
+    implementation(libs.androidx.compose.material)
+    implementation(libs.androidx.activity.compose.v1101)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+
     // Room (lưu trữ cục bộ)
-    implementation("androidx.room:room-runtime:2.7.2")
+    implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.material3)
+
     // Work lib
     implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.androidx.appcompat)
-    ksp("androidx.room:room-compiler:2.7.2")
+    ksp(libs.androidx.room.compiler)
+
     // Room Kotlin Extensions và Coroutines support
-    implementation("androidx.room:room-ktx:2.7.2")
+    implementation(libs.androidx.room.ktx)
 
     // ViewModel cho kiến trúc MVVM
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.3")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     // Thư viện hỗ trợ Coroutines
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+    implementation(libs.kotlinx.coroutines.android)
 
     // Navigation trong Jetpack Compose
-    implementation("androidx.navigation:navigation-compose:2.9.4")
+    implementation(libs.androidx.navigation.compose)
 
     // Icons
-    implementation("androidx.compose.material:material-icons-extended:1.7.8")
+    implementation(libs.androidx.compose.material.icons.extended)
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -77,8 +83,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+
     // AppCompat for per-app language APIs
-    implementation("androidx.appcompat:appcompat:1.7.0")
+    implementation(libs.androidx.appcompat.v170)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)

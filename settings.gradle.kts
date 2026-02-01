@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "template-android"
+rootProject.name = "TodoApp"
 include(":app")
